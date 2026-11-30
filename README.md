@@ -1,22 +1,21 @@
-# Projeto AV2 Integrado — Sistema Acadêmico Simplificado
+# Sistema Acadêmico Simplificado — AV2 Integrada
 
-Projeto derivado do `servernode_corrigido`, mantendo a lógica de arrays, validações,
-`req.body`, `req.params`, `find`, `findIndex`, `push` e `splice`, e acrescentando
-os recursos exigidos no enunciado: professores e frontend React + Next.js.
+Entrega do projeto integrado de Backend Framework + Frontend Framework. O backend mantém arrays de objetos em memória e expõe uma API REST em Express. O frontend usa React + Next.js App Router para buscar e renderizar os dados em cards.
 
 ## Estrutura
 
 ```text
-projeto-av2-integrado/
+sistemaacademico/
 ├── backend/
-│   ├── package.json
-│   └── app.js
+│   ├── src/
+│   │   ├── index.js
+│   │   └── routers/
+│   │       ├── AlunosRouters.js
+│   │       ├── ProfessoresRouters.js
+│   │       └── CursoRouters.js
+│   └── package.json
 └── frontend/
-    ├── package.json
-    ├── .env.local.example
     ├── app/
-    │   ├── globals.css
-    │   ├── layout.jsx
     │   ├── page.jsx
     │   ├── alunos/page.jsx
     │   ├── cursos/page.jsx
@@ -27,13 +26,11 @@ projeto-av2-integrado/
         └── ResourcePage.jsx
 ```
 
-## Requisitos
+## Execução
 
-- Node.js 18 ou superior e npm.
-- Dois terminais para executar backend e frontend.
-- Internet na primeira instalação das dependências.
+Abra dois terminais.
 
-## 1. Iniciar o backend
+### Backend
 
 ```bash
 cd backend
@@ -41,90 +38,41 @@ npm install
 npm run dev
 ```
 
-API: `http://localhost:3001`
+O script inicia `src/index.js` e a API fica em `http://localhost:3001`.
 
-## 2. Iniciar o frontend
-
-Em outro terminal:
+### Frontend
 
 ```bash
 cd frontend
+cp .env.local.example .env.local
 npm install
-```
-
-Copie `.env.local.example` para `.env.local` (ou crie esse arquivo com
-`NEXT_PUBLIC_API_URL=http://localhost:3001`) e execute:
-
-```bash
 npm run dev
 ```
 
-Interface: `http://localhost:3000`
+A interface fica em `http://localhost:3000`.
 
-## Rotas exigidas
+## Organização do backend
 
-### Alunos — CRUD completo
+O arquivo `backend/src/index.js` configura o Express, ativa CORS e JSON, e importa os routers separados:
+
+- `backend/src/routers/AlunosRouters.js` com o CRUD completo de alunos;
+- `backend/src/routers/CursoRouters.js` com `GET`, `GET/:id` e `POST` de cursos;
+- `backend/src/routers/ProfessoresRouters.js` com `GET`, `GET/:id` e `POST` de professores.
+
+Os routers são montados no `index.js` com `app.use("/alunos", alunosRouter)`, `app.use("/cursos", cursosRouter)` e `app.use("/professores", professoresRouter)`. Os três arrays começam vazios: os registros devem ser adicionados pelo Thunder Client usando as requisições `POST`.
+
+## Rotas da API
 
 - `GET /alunos`
 - `GET /alunos/:id`
 - `POST /alunos`
 - `PUT /alunos/:id`
 - `DELETE /alunos/:id`
-
-Exemplo para POST /alunos:
-
-```json
-{
-  "nome": "João Vitor",
-  "curso": "Sistemas de Informação",
-  "semestre": 2,
-  "ativo": true
-}
-```
-
-### Cursos
-
 - `GET /cursos`
 - `GET /cursos/:id`
 - `POST /cursos`
-
-Exemplo para POST /cursos:
-
-```json
-{
-  "nome": "Sistemas de Informação",
-  "duracao": "4 anos"
-}
-```
-
-### Professores
-
 - `GET /professores`
 - `GET /professores/:id`
 - `POST /professores`
 
-Exemplo para POST /professores:
-
-```json
-{
-  "nome": "Marcos",
-  "area": "Desenvolvimento Web"
-}
-```
-
-## Testes no Thunder Client
-
-Use a base `http://localhost:3001`. Teste primeiro os GETs e depois POST, PUT e DELETE.
-Para POST e PUT, selecione Body > JSON. Exemplos de corpos estão acima.
-
-## Observações importantes
-
-- Os arrays ficam na memória do processo. Os registros voltam aos dados iniciais quando
-  o backend é reiniciado; não há banco de dados, conforme a proposta simplificada.
-- O frontend não contém arrays próprios de alunos, cursos ou professores: ele busca
-  os dados da API com `fetch`, guarda o resultado com `useState` e renderiza com `map`.
-- O backend usa ES Modules (`import`/`export`) porque essa configuração aparece na
-  etapa de backend do enunciado. A lógica de validação e manipulação dos arrays foi
-  preservada e ampliada a partir do seu ServerNode corrigido.
-- A atualização de aluno mantém a característica do código original: altera somente
-  os campos enviados no corpo da requisição.
+O backend usa `cors()`, `express.json()`, `req.body`, `req.params`, `find()`, `findIndex()`, `push()` e `splice()`, conforme o enunciado. Os dados são reiniciados quando o servidor é reiniciado.

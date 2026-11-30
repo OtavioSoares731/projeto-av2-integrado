@@ -1,18 +1,14 @@
 {
-  "name": "av2-backend-academico",
+  "name": "sistema-academico-backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
+    "express": "^4.21.2"
   }
 }

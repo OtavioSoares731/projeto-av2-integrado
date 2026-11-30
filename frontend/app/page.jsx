@@ -1,41 +1,72 @@
 import Link from "next/link";
 
 const recursos = [
-  { href: "/alunos", numero: "01", titulo: "Alunos", descricao: "Consulte estudantes, cursos e situação acadêmica.", cor: "lilac" },
-  { href: "/cursos", numero: "02", titulo: "Cursos", descricao: "Visualize as formações e a duração de cada curso.", cor: "mint" },
-  { href: "/professores", numero: "03", titulo: "Professores", descricao: "Conheça o corpo docente e suas áreas de atuação.", cor: "peach" }
+  {
+    href: "/alunos",
+    numero: "01",
+    titulo: "Alunos",
+    descricao: "Consulte estudantes e seus respectivos cursos.",
+    cor: "lilac"
+  },
+  {
+    href: "/cursos",
+    numero: "02",
+    titulo: "Cursos",
+    descricao: "Veja a formação, duração e detalhes dos cursos.",
+    cor: "mint"
+  },
+  {
+    href: "/professores",
+    numero: "03",
+    titulo: "Professores",
+    descricao: "Conheça o corpo docente e suas áreas de atuação.",
+    cor: "peach"
+  }
 ];
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <main className="shell">
-      <header className="topbar">
-        <Link className="brand" href="/"><span className="brand-mark">SA</span> Sistema Acadêmico</Link>
-        <span className="topbar-note">PROJETO INTEGRADO · AV2</span>
+    <main>
+      <header className="topbar shell">
+        <Link className="brand" href="/">
+          <span className="brand-mark">SA</span>
+          <span>Sistema Acadêmico</span>
+        </Link>
+        <span className="api-status"><i /> API conectada</span>
       </header>
 
-      <section className="hero">
-        <p className="eyebrow">BACKEND + FRONTEND</p>
-        <h1>Conhecimento em <span>movimento.</span></h1>
-        <p className="hero-copy">Um espaço simples para consultar alunos, cursos e professores. As informações exibidas são carregadas diretamente da API acadêmica.</p>
-        <div className="hero-meta"><span className="status-dot" /> API REST · NODE.JS + EXPRESS</div>
+      <section className="hero shell">
+        <div className="eyebrow">PAINEL ACADÊMICO · 2026</div>
+        <h1>Informação clara para<br /><em>decisões melhores.</em></h1>
+        <p className="hero-copy">Um espaço simples para visualizar alunos, cursos e professores. Todos os dados desta tela vêm da API Express em tempo real.</p>
+        <div className="hero-line" />
       </section>
 
-      <section className="resource-section">
-        <div className="section-heading"><div><p className="eyebrow">NAVEGAÇÃO</p><h2>Explore o sistema</h2></div><span className="muted">03 recursos</span></div>
+      <section className="resource-section shell">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">EXPLORE O SISTEMA</div>
+            <h2>Escolha um recurso</h2>
+          </div>
+          <span className="section-note">3 recursos disponíveis</span>
+        </div>
         <div className="resource-grid">
-          {recursos.map((item) => (
-            <Link href={item.href} className={`resource-card ${item.cor}`} key={item.href}>
-              <span className="resource-number">{item.numero}</span>
-              <div><h3>{item.titulo}</h3><p>{item.descricao}</p></div>
-              <span className="resource-arrow">↗</span>
-              <span className="resource-action">ACESSAR RECURSO</span>
+          {recursos.map((recurso) => (
+            <Link href={recurso.href} className={`resource-card ${recurso.cor}`} key={recurso.href}>
+              <span className="card-number">{recurso.numero}</span>
+              <div className="card-arrow">↗</div>
+              <h3>{recurso.titulo}</h3>
+              <p>{recurso.descricao}</p>
+              <span className="card-link">Visualizar dados <b>→</b></span>
             </Link>
           ))}
         </div>
       </section>
 
-      <footer className="footer"><span>SISTEMA ACADÊMICO SIMPLIFICADO</span><span>Dados fornecidos pela API Express</span></footer>
+      <footer className="shell footer">
+        <span>Projeto integrado · Node.js + Express · React + Next.js</span>
+        <span>Dados em memória para fins didáticos</span>
+      </footer>
     </main>
   );
 }

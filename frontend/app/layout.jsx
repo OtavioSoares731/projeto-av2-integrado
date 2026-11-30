@@ -2,7 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Sistema Acadêmico",
-  description: "Projeto integrado de Backend e Frontend da AV2."
+  description: "Painel acadêmico integrado à API Express"
 };
 
 export default function RootLayout({ children }) {
